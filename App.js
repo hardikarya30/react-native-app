@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RenderHtml from 'react-native-render-html';
 import {
   SafeAreaView,
   StatusBar,
@@ -7,6 +8,7 @@ import {
   View,
   ScrollView,
   Pressable,
+  useWindowDimensions,
 } from 'react-native';
 
 const stories = [
@@ -135,6 +137,12 @@ export default function App() {
         <View style={styles.card}>
           <Text style={styles.cardText}>Welcome to Snoopagram 🐶</Text>
         </View>
+        <View style={styles.htmlMessage}>
+          <RenderHtml
+            contentWidth={width - 56}
+            source={{ html: '<p style="color: #FFD93D;">Hello Snoopy!</p>' }}
+          />
+        </View>
 
         {posts.map((post) => (
           <View key={post.id} style={styles.post}>
@@ -253,6 +261,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   cardText: { color: '#1a1a1a', fontSize: 16, fontWeight: '700' },
+  htmlMessage: { paddingHorizontal: 14, paddingVertical: 4 },
   post: { marginBottom: 18 },
   postHeader: {
     height: 58,
