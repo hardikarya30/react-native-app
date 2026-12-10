@@ -39,3 +39,31 @@ The interface uses safe-area insets and responsive flex layouts. iPhone 15 and i
 3. Add navigation and authentication.
 4. Connect a backend if the app needs accounts, synced data or chat.
 5. Test on physical iPhones and prepare an iOS build with EAS Build.
+
+## Build an iOS app with EAS
+
+EAS Build runs the iOS build in Expo's cloud build service, so you do not need a Mac just to start a cloud build.
+
+1. Install dependencies:
+
+       npm install
+
+2. Install or use the EAS CLI:
+
+       npx eas-cli login
+
+3. Configure the project with your Expo account if prompted:
+
+       npx eas-cli build:configure
+
+4. Start an iPhone device build:
+
+       npx eas-cli build --platform ios --profile preview
+
+5. For an App Store/TestFlight release, use:
+
+       npx eas-cli build --platform ios --profile production
+
+An iOS device build and App Store distribution require the appropriate Apple Developer account/signing setup. Do not add Apple credentials or EAS tokens to source files. Use EAS's secure prompts and secret management.
+
+For local iOS Simulator builds, a Mac with Xcode is required. The simulator profile is included in eas.json.
