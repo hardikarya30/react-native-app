@@ -12,6 +12,7 @@
   "dependencies": {
     "expo": "*",
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-render-html": "^6.3.4"
   }
 }
