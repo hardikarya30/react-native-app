@@ -7,6 +7,8 @@ An Expo + React Native + TypeScript starter for iPhone 15 and iPhone 15 Pro.
 - Responsive React Native layout using flexible sizing rather than fixed device dimensions.
 - Safe-area handling for the Dynamic Island and home indicator.
 - Home, Explore and Profile tabs with working local navigation.
+- Reusable TypeScript components, screen modules, shared theme colours and tab types.
+- A modular `src/` folder structure so new app features can be added cleanly.
 - Dark interface with an indigo accent palette.
 - iOS-only app configuration (supportsTablet is false).
 
@@ -27,6 +29,14 @@ Open Expo Go on your iPhone and scan the QR code shown by Expo. Your iPhone and 
 ## Type-check
 
     npm run typecheck
+
+## Source code structure
+
+- `App.tsx` — app entry point, safe-area provider and tab navigation.
+- `src/screens/` — Home, Explore and Profile screens.
+- `src/components/` — reusable UI components such as FeatureCard.
+- `src/theme/` — shared app colours and design tokens.
+- `src/types/` — shared TypeScript types for app navigation.
 
 ## Device layout
 
