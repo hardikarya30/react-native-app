@@ -275,3 +275,10 @@ body {
     box-shadow: none;
   }
 }
+
+/* ===== Yellow Card ===== */
+.card {
+  background-color: #ffd93d;
+  padding: 20px;
+  border-radius: 12px;
+}
