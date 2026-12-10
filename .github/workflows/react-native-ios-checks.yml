@@ -1,0 +1,24 @@
+name: React Native iOS checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/iphone-15-expo-app]
+
+jobs:
+  validate:
+    name: Install and type-check Expo app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check React Native source
+        run: npm run typecheck
