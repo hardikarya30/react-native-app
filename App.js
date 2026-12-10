@@ -132,6 +132,10 @@ export default function App() {
           ))}
         </ScrollView>
 
+        <View style={styles.card}>
+          <Text style={styles.cardText}>Welcome to Snoopagram 🐶</Text>
+        </View>
+
         {posts.map((post) => (
           <View key={post.id} style={styles.post}>
             <View style={styles.postHeader}>
@@ -240,6 +244,15 @@ const styles = StyleSheet.create({
   },
   storyEmoji: { fontSize: 29 },
   storyName: { marginTop: 5, color: '#262626', fontSize: 11, maxWidth: 66 },
+  card: {
+    backgroundColor: '#ffd93d',
+    padding: 20,
+    borderRadius: 12,
+    marginHorizontal: 14,
+    marginTop: 12,
+    marginBottom: 8,
+  },
+  cardText: { color: '#1a1a1a', fontSize: 16, fontWeight: '700' },
   post: { marginBottom: 18 },
   postHeader: {
     height: 58,
