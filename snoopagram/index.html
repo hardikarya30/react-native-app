@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snoopagram</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="phone">
+    <!-- ===== Top Bar ===== -->
+    <header class="topbar">
+      <h1 class="logo">Snoopagram</h1>
+      <div class="top-icons">
+        <i class="mdi mdi-heart-outline"></i>
+        <i class="mdi mdi-message-outline"></i>
+      </div>
+    </header>
+
+    <!-- ===== Scrollable Feed ===== -->
+    <main class="feed">
+      <!-- Stories -->
+      <section class="stories">
+        <div class="story">
+          <div class="story-ring active">
+            <div class="story-avatar">🐶</div>
+          </div>
+          <span>Snoopy</span>
+        </div>
+        <div class="story">
+          <div class="story-ring active">
+            <div class="story-avatar">🧒</div>
+          </div>
+          <span>Charlie</span>
+        </div>
+        <div class="story">
+          <div class="story-ring">
+            <div class="story-avatar">👧</div>
+          </div>
+          <span>Lucy</span>
+        </div>
+        <div class="story">
+          <div class="story-ring active">
+            <div class="story-avatar">🧸</div>
+          </div>
+          <span>Linus</span>
+        </div>
+        <div class="story">
+          <div class="story-ring">
+            <div class="story-avatar">🐦</div>
+          </div>
+          <span>Woodstock</span>
+        </div>
+        <div class="story">
+          <div class="story-ring active">
+            <div class="story-avatar">🍬</div>
+          </div>
+          <span>Peppermint</span>
+        </div>
+      </section>
+
+      <!-- Post 1 -->
+      <article class="post">
+        <div class="post-header">
+          <div class="avatar">🐶</div>
+          <div class="user-info">
+            <strong>snoopy.official</strong>
+            <small>Dog House, USA</small>
+          </div>
+          <i class="mdi mdi-dots-horizontal"></i>
+        </div>
+
+        <div class="post-image">🌙</div>
+
+        <div class="post-actions">
+          <button class="like-btn" onclick="toggleLike(this)" aria-label="Like post">
+            <i class="mdi mdi-heart-outline"></i>
+          </button>
+          <i class="mdi mdi-comment-outline"></i>
+          <i class="mdi mdi-send-outline"></i>
+          <span class="spacer"></span>
+          <i class="mdi mdi-bookmark-outline"></i>
+        </div>
+
+        <div class="post-body">
+          <strong>1,243 likes</strong>
+          <p><strong>snoopy.official</strong> Staring at the moon again. 🌙 #snoopylife</p>
+          <small>View all 88 comments</small>
+          <time>2h ago</time>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post">
+        <div class="post-header">
+          <div class="avatar">🐦</div>
+          <div class="user-info">
+            <strong>woodstock</strong>
+            <small>The Nest</small>
+          </div>
+          <i class="mdi mdi-dots-horizontal"></i>
+        </div>
+
+        <div class="post-image">🌻</div>
+
+        <div class="post-actions">
+          <button class="like-btn liked" onclick="toggleLike(this)" aria-label="Unlike post">
+            <i class="mdi mdi-heart"></i>
+          </button>
+          <i class="mdi mdi-comment-outline"></i>
+          <i class="mdi mdi-send-outline"></i>
+          <span class="spacer"></span>
+          <i class="mdi mdi-bookmark-outline"></i>
+        </div>
+
+        <div class="post-body">
+          <strong>892 likes</strong>
+          <p><strong>woodstock</strong> Sunflowers > everything 🌻</p>
+          <small>View all 42 comments</small>
+          <time>5h ago</time>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="post">
+        <div class="post-header">
+          <div class="avatar">🧒</div>
+          <div class="user-info">
+            <strong>charlie.brown</strong>
+            <small>Baseball Field</small>
+          </div>
+          <i class="mdi mdi-dots-horizontal"></i>
+        </div>
+
+        <div class="post-image">⚾</div>
+
+        <div class="post-actions">
+          <button class="like-btn" onclick="toggleLike(this)" aria-label="Like post">
+            <i class="mdi mdi-heart-outline"></i>
+          </button>
+          <i class="mdi mdi-comment-outline"></i>
+          <i class="mdi mdi-send-outline"></i>
+          <span class="spacer"></span>
+          <i class="mdi mdi-bookmark-outline"></i>
+        </div>
+
+        <div class="post-body">
+          <strong>561 likes</strong>
+          <p><strong>charlie.brown</strong> Good grief... lost again. ⚾</p>
+          <small>View all 21 comments</small>
+          <time>8h ago</time>
+        </div>
+      </article>
+    </main>
+
+    <!-- ===== Bottom Nav ===== -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <i class="mdi mdi-home"></i>
+      <i class="mdi mdi-magnify"></i>
+      <i class="mdi mdi-plus-circle-outline"></i>
+      <i class="mdi mdi-heart-outline"></i>
+      <div class="profile-pill"><i class="mdi mdi-account"></i></div>
+    </nav>
+  </div>
+
+  <script>
+    function toggleLike(btn) {
+      btn.classList.toggle("liked");
+      const icon = btn.querySelector("i");
+      icon.classList.toggle("mdi-heart-outline");
+      icon.classList.toggle("mdi-heart");
+      btn.setAttribute("aria-label", btn.classList.contains("liked") ? "Unlike post" : "Like post");
+    }
+  </script>
+</body>
+</html>
