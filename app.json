@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "My Custom App",
+    "slug": "my-custom-iphone-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hardikarya.customapp"
+    }
+  }
+}
