@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "HA React Native",
+    "slug": "ha-react-native-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "hareactnative",
+    "plugins": [
+      "expo-router"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.haarya.reactnativeapp"
+    },
+    "android": {
+      "package": "com.haarya.reactnativeapp"
+    }
+  }
+}
