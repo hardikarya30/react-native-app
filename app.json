@@ -1,14 +1,20 @@
 {
   "expo": {
-    "name": "My Custom App",
-    "slug": "my-custom-iphone-app",
+    "name": "HA React Native",
+    "slug": "ha-react-native-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
+    "scheme": "hareactnative",
+    "plugins": [
+      "expo-router"
+    ],
     "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.hardikarya.customapp"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.haarya.reactnativeapp"
+    },
+    "android": {
+      "package": "com.haarya.reactnativeapp"
     }
   }
 }
