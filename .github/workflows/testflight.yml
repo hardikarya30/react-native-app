@@ -1,0 +1,62 @@
+name: Upload iOS build to TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      asc_app_id:
+        description: App Store Connect app ID for com.haarya.reactnativeapp
+        required: true
+        type: string
+      what_to_test:
+        description: Optional TestFlight testing notes
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+      ASC_APP_ID: ${{ inputs.asc_app_id }}
+      WHAT_TO_TEST: ${{ inputs.what_to_test }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Validate deployment configuration
+        run: |
+          test -n "$EXPO_TOKEN" || { echo "::error::Add EXPO_TOKEN as a repository Actions secret."; exit 1; }
+          test -n "$EAS_PROJECT_ID" || { echo "::error::Add EAS_PROJECT_ID as a repository Actions variable."; exit 1; }
+          [[ "$EAS_PROJECT_ID" =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "::error::EAS_PROJECT_ID must be a UUID."; exit 1; }
+          [[ "$ASC_APP_ID" =~ ^[0-9]+$ ]] || { echo "::error::Provide the numeric App Store Connect app ID as the workflow input."; exit 1; }
+      - name: Install dependencies
+        run: npm ci
+      - name: Build iOS app with EAS
+        run: npx --yes eas-cli@28.3.1 build --platform ios --profile production --non-interactive --wait
+      - name: Configure App Store Connect app ID
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const eas = JSON.parse(fs.readFileSync("eas.json", "utf8"));
+          eas.submit ??= {};
+          eas.submit.production ??= {};
+          eas.submit.production.ios = {
+            ...eas.submit.production.ios,
+            ascAppId: process.env.ASC_APP_ID,
+          };
+          fs.writeFileSync("eas.json", `${JSON.stringify(eas, null, 2)}\n`);
+          NODE
+      - name: Submit latest build to TestFlight
+        run: |
+          if [ -n "$WHAT_TO_TEST" ]; then
+            npx --yes eas-cli@28.3.1 submit --platform ios --latest --profile production --what-to-test "$WHAT_TO_TEST" --non-interactive --wait
+          else
+            npx --yes eas-cli@28.3.1 submit --platform ios --latest --profile production --non-interactive --wait
+          fi
