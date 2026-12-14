@@ -18,11 +18,8 @@ jobs:
       - name: Incremental SDK migration
         run: |
           for sdk in 55 56 57 58; do
-            npm install --save --package-lock-only "expo@^${sdk}.0.0" || {
-              npm pkg set "dependencies.expo=^${sdk}.0.0"
-              npm exec --yes --package="expo@^${sdk}.0.0" -- expo install --fix
-            }
-            npm exec --yes --package="expo@^${sdk}.0.0" -- expo install --fix
+            npm install --save "expo@^${sdk}.0.0"
+            npx expo install --fix
             npx expo-doctor@latest
             npm run typecheck
           done
