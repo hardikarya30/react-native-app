@@ -1,0 +1,36 @@
+name: Expo SDK 58 migration
+on:
+  push:
+    branches: [upgrade/expo-sdk-58]
+    paths: ['.github/workflows/expo-sdk-58-upgrade.yml']
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Incremental SDK migration
+        run: |
+          for sdk in 55 56 57 58; do
+            npm install --save --package-lock-only "expo@^${sdk}.0.0" || {
+              npm pkg set "dependencies.expo=^${sdk}.0.0"
+              npm exec --yes --package="expo@^${sdk}.0.0" -- expo install --fix
+            }
+            npm exec --yes --package="expo@^${sdk}.0.0" -- expo install --fix
+            npx expo-doctor@latest
+            npm run typecheck
+          done
+      - run: npm ci
+      - run: npx expo export --platform ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migrated-dependencies
+          path: |
+            package.json
+            package-lock.json
