@@ -1,5 +1,6 @@
 name: Expo SDK 58 migration
 on:
+  workflow_dispatch:
   push:
     branches: [upgrade/expo-sdk-58]
     paths: ['.github/workflows/expo-sdk-58-upgrade.yml']
